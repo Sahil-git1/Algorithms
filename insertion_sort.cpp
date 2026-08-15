@@ -9,18 +9,18 @@ Space Complexity : O(1) auxiliary space
 
 std::vector<int> insertionSort(std::vector<int>& inp){
     int key{0};
-    int sorted_array_index{0};
+    int j{0};
 
     for(int i = 1 ; i < inp.size() ; ++i){
         key = inp[i];   
-        sorted_array_index = i-1;       
+        j = i-1;       
 
-        while(sorted_array_index >= 0 && inp[sorted_array_index] > key ){ 
-            inp[sorted_array_index + 1] = inp[sorted_array_index]; 
-            --sorted_array_index;
+        while(j >= 0 && inp[j] > key ){ 
+            inp[j + 1] = inp[j]; 
+            --j;
         }
 
-        inp[sorted_array_index + 1 ] = key;
+        inp[j + 1 ] = key;
     }
     return inp;
 }
